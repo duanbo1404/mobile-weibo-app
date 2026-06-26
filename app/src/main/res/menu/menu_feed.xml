@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menuRefresh"
+        android:title="刷新" />
+    <item
+        android:id="@+id/menuProfile"
+        android:title="我的主页" />
+    <item
+        android:id="@+id/menuAdmin"
+        android:title="管理员后台" />
+    <item
+        android:id="@+id/menuLogout"
+        android:title="退出登录" />
+</menu>
