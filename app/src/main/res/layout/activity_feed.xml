@@ -1,104 +1,195 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
     android:orientation="vertical"
-    android:background="#F8FAFC"
-    android:padding="12dp">
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="58dp"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp">
 
         <TextView
-            android:id="@+id/textFeedTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="手机微博"
-            android:textColor="#0F172A"
-            android:textSize="20sp"
+            android:id="@+id/buttonMenu"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:text="菜单"
+            android:textColor="@color/weibo_text"
+            android:textSize="15sp"
             android:textStyle="bold" />
 
         <Button
-            android:id="@+id/buttonMenu"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="菜单" />
+            android:id="@+id/buttonNotificationBack"
+            android:layout_width="82dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_button_soft"
+            android:backgroundTint="@null"
+            android:text="返回消息列表"
+            android:textAllCaps="false"
+            android:textColor="@color/weibo_primary"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/layoutRecommendTab"
+                android:layout_width="72dp"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textFeedTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="推荐"
+                    android:textColor="@color/weibo_text"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:id="@+id/viewRecommendUnderline"
+                    android:layout_width="46dp"
+                    android:layout_height="5dp"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_weibo_underline" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutFollowTab"
+                android:layout_width="72dp"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/buttonFollowFeed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="关注"
+                    android:textColor="#9CA3AF"
+                    android:textSize="22sp" />
+
+                <View
+                    android:id="@+id/viewFollowUnderline"
+                    android:layout_width="46dp"
+                    android:layout_height="5dp"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_weibo_underline"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textUnreadBadge"
+            android:layout_width="64dp"
+            android:layout_height="24dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:text="发布动态"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_button_primary" />
     </LinearLayout>
 
-    <LinearLayout
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:orientation="horizontal">
+        android:layout_height="1dp"
+        android:background="#F0F0F0" />
+
+    <LinearLayout
+        android:id="@+id/layoutSearchBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="6dp">
 
         <EditText
             android:id="@+id/editSearch"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="42dp"
             android:layout_weight="1"
-            android:hint="搜索微博或用户"
-            android:inputType="text"
-            android:minHeight="48dp" />
+            android:background="@drawable/bg_input"
+            android:hint="搜索话题"
+            android:inputType="textMultiLine"
+            android:maxLines="1"
+            android:textColor="@color/weibo_text"
+            android:textColorHint="@color/weibo_muted"
+            android:textSize="15sp" />
 
         <Button
             android:id="@+id/buttonSearch"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="搜索" />
+            android:layout_width="76dp"
+            android:layout_height="42dp"
+            android:layout_marginLeft="8dp"
+            android:background="@drawable/bg_button_soft"
+            android:backgroundTint="@null"
+            android:text="搜索"
+            android:textAllCaps="false"
+            android:textColor="@color/weibo_primary"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <ListView
         android:id="@+id/listPosts"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
         android:layout_weight="1"
-        android:background="#F8FAFC"
-        android:dividerHeight="8dp" />
+        android:background="@color/weibo_page"
+        android:cacheColorHint="@android:color/transparent"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="8dp"
+        android:paddingBottom="4dp" />
 
-    <LinearLayout
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#FFFFFF"
-        android:orientation="horizontal">
+        android:layout_height="0.5dp"
+        android:background="#E0E0E0" />
 
-        <Button
-            android:id="@+id/tabHome"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="关注" />
-
-        <Button
-            android:id="@+id/tabDiscover"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="发现" />
-
-        <Button
-            android:id="@+id/tabPublish"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="发布" />
-
-        <Button
-            android:id="@+id/tabMessage"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="消息" />
-
-        <Button
-            android:id="@+id/tabMine"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="我的" />
-    </LinearLayout>
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="@color/white"
+        android:fitsSystemWindows="false"
+        app:backgroundTint="@color/white"
+        app:itemIconSize="24dp"
+        app:itemIconTint="@color/nav_item_color"
+        app:itemPaddingBottom="6dp"
+        app:itemPaddingTop="7dp"
+        app:itemRippleColor="@color/weibo_soft_blue"
+        app:itemTextAppearanceActive="@style/WeiboBottomNavText"
+        app:itemTextAppearanceInactive="@style/WeiboBottomNavText"
+        app:itemTextColor="@color/nav_item_color"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_bottom_nav" />
 </LinearLayout>

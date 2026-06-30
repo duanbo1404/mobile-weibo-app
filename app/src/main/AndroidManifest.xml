@@ -12,6 +12,34 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MobileWeibo">
         <activity
+            android:name=".activity.CreatorCenterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.DraftsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.PostListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.UserListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.FavoritesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ImagePreviewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.FeatureActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ReportManageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ChatActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".activity.AdminActivity"
             android:exported="false" />
         <activity

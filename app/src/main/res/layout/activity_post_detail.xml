@@ -2,8 +2,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/bg_page"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="12dp"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -11,67 +13,186 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
+        <Button
+            android:id="@+id/buttonDetailBack"
+            android:layout_width="78dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_button_soft"
+            android:text="返回首页"
+            android:textColor="@color/weibo_primary" />
+
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="微博详情"
+            android:gravity="center"
+            android:text="动态详情"
+            android:textColor="@color/weibo_text"
             android:textSize="22sp"
             android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/buttonDetailBack"
-            android:layout_width="wrap_content"
+        <Space
+            android:layout_width="78dp"
+            android:layout_height="1dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_card"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="返回" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textDetailAuthor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/weibo_text"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/textDetailTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textColor="@color/weibo_muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/buttonFollowAuthor"
+                android:layout_width="72dp"
+                android:layout_height="36dp"
+                android:layout_marginLeft="6dp"
+                android:background="@drawable/bg_button_soft"
+                android:backgroundTint="@null"
+                android:text="关注"
+                android:textAllCaps="false"
+                android:textColor="@color/weibo_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/buttonChatAuthor"
+                android:layout_width="72dp"
+                android:layout_height="36dp"
+                android:layout_marginLeft="6dp"
+                android:background="@drawable/bg_button_soft"
+                android:backgroundTint="@null"
+                android:text="私信"
+                android:textAllCaps="false"
+                android:textColor="@color/weibo_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textDetailContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:lineSpacingExtra="3dp"
+            android:textColor="@color/weibo_text"
+            android:textSize="18sp" />
+
+        <ImageView
+            android:id="@+id/imageDetailPost"
+            android:layout_width="match_parent"
+            android:layout_height="186dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_image_placeholder"
+            android:contentDescription="微博图片"
+            android:scaleType="centerCrop" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/buttonLikeDetail"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:background="@color/white"
+                android:backgroundTint="@null"
+                android:text="♡ 点赞"
+                android:textAllCaps="false"
+                android:textColor="@color/weibo_text"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/buttonRepostDetail"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:background="@color/white"
+                android:backgroundTint="@null"
+                android:text="↗ 转发"
+                android:textAllCaps="false"
+                android:textColor="@color/weibo_text"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/buttonFavoriteDetail"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:background="@color/white"
+                android:backgroundTint="@null"
+                android:text="收藏"
+                android:textAllCaps="false"
+                android:textColor="@color/weibo_text"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/buttonReportPost"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:background="@color/white"
+                android:backgroundTint="@null"
+                android:text="举报"
+                android:textAllCaps="false"
+                android:textColor="@color/weibo_danger"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/buttonDetailDeletePost"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:background="@color/white"
+                android:backgroundTint="@null"
+                android:text="删除"
+                android:textAllCaps="false"
+                android:textColor="@color/weibo_danger"
+                android:textSize="13sp" />
+        </LinearLayout>
     </LinearLayout>
 
     <TextView
-        android:id="@+id/textDetailAuthor"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textSize="16sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/textDetailTime"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="13sp" />
-
-    <TextView
-        android:id="@+id/textDetailContent"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textSize="18sp" />
-
-    <ImageView
-        android:id="@+id/imageDetailPost"
-        android:layout_width="match_parent"
-        android:layout_height="180dp"
-        android:layout_marginTop="8dp"
-        android:contentDescription="微博图片"
-        android:scaleType="centerCrop" />
-
-    <Button
-        android:id="@+id/buttonDetailDeletePost"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="删除这条微博" />
-
-    <Button
-        android:id="@+id/buttonFollowAuthor"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="关注作者" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
         android:text="评论"
+        android:textColor="@color/weibo_text"
         android:textSize="18sp"
         android:textStyle="bold" />
 
@@ -79,28 +200,39 @@
         android:id="@+id/listComments"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="6dp"
         android:layout_weight="1"
-        android:dividerHeight="6dp" />
+        android:background="@drawable/bg_page"
+        android:cacheColorHint="@android:color/transparent"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="8dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:background="@drawable/bg_card"
+        android:orientation="horizontal"
+        android:padding="8dp">
 
         <EditText
             android:id="@+id/editComment"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="46dp"
             android:layout_weight="1"
+            android:background="@drawable/bg_input"
             android:hint="写评论"
             android:inputType="text"
-            android:minHeight="48dp" />
+            android:textColor="@color/weibo_text"
+            android:textColorHint="@color/weibo_muted" />
 
         <Button
             android:id="@+id/buttonSubmitComment"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="评论" />
+            android:layout_width="76dp"
+            android:layout_height="46dp"
+            android:layout_marginLeft="8dp"
+            android:background="@drawable/bg_button_primary"
+            android:text="发表评论"
+            android:textColor="@color/white"
+            android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_page"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -9,67 +11,110 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="发布微博"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/editPostContent"
-            android:layout_width="match_parent"
-            android:layout_height="140dp"
-            android:layout_marginTop="16dp"
-            android:gravity="top"
-            android:hint="分享新鲜事，可以输入 #课程实践# 绑定话题"
-            android:inputType="textMultiLine"
-            android:padding="12dp" />
-
-        <ImageView
-            android:id="@+id/imagePreview"
-            android:layout_width="match_parent"
-            android:layout_height="180dp"
-            android:layout_marginTop="12dp"
-            android:background="#eeeeee"
-            android:contentDescription="图片预览"
-            android:scaleType="centerCrop" />
-
-        <RadioGroup
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <RadioButton
-                android:id="@+id/radioPublic"
-                android:layout_width="wrap_content"
+            <Button
+                android:id="@+id/buttonCancelPost"
+                android:layout_width="82dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_button_soft"
+                android:backgroundTint="@null"
+                android:text="取消发布"
+                android:textAllCaps="false"
+                android:textColor="@color/weibo_primary" />
+
+            <TextView
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:checked="true"
-                android:text="公开" />
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="发布动态"
+                android:textColor="@color/weibo_text"
+                android:textSize="22sp"
+                android:textStyle="bold" />
 
-            <RadioButton
-                android:id="@+id/radioOnlyText"
-                android:layout_width="wrap_content"
+            <Button
+                android:id="@+id/buttonSubmitPost"
+                android:layout_width="82dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_button_primary"
+                android:backgroundTint="@null"
+                android:text="发布动态"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <EditText
+                android:id="@+id/editPostContent"
+                android:layout_width="match_parent"
+                android:layout_height="158dp"
+                android:background="@drawable/bg_input"
+                android:gravity="top"
+                android:hint="分享新鲜事，可以输入 #课程实践# 绑定话题"
+                android:inputType="textMultiLine"
+                android:textColor="@color/weibo_text"
+                android:textColorHint="@color/weibo_muted" />
+
+            <ImageView
+                android:id="@+id/imagePreview"
+                android:layout_width="match_parent"
+                android:layout_height="190dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_image_placeholder"
+                android:clickable="true"
+                android:contentDescription="图片预览，点击选择或查看图片"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:scaleType="centerCrop" />
+
+            <TextView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="文字优先" />
-        </RadioGroup>
+                android:layout_marginTop="6dp"
+                android:text="点击图片区域选择或查看图片，长按可清除图片"
+                android:textColor="@color/weibo_muted"
+                android:textSize="13sp" />
 
-        <Button
-            android:id="@+id/buttonChooseImage"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="选择图片" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="可见性"
+                android:textColor="@color/weibo_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/buttonSubmitPost"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="发布" />
+            <Spinner
+                android:id="@+id/spinnerVisibility"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_input" />
 
-        <Button
-            android:id="@+id/buttonCancelPost"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="取消" />
+            <Button
+                android:id="@+id/buttonChooseImage"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_button_soft"
+                android:backgroundTint="@null"
+                android:text="选择图片"
+                android:textAllCaps="false"
+                android:textColor="@color/weibo_primary"
+                android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

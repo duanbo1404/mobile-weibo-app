@@ -2,14 +2,15 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#f1f5f9"
+    android:background="@drawable/bg_card"
     android:orientation="vertical"
-    android:padding="10dp">
+    android:padding="12dp">
 
     <TextView
         android:id="@+id/textCommentAuthor"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:textColor="@color/weibo_text"
         android:textSize="15sp"
         android:textStyle="bold" />
 
@@ -17,18 +18,25 @@
         android:id="@+id/textCommentTime"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/weibo_muted"
         android:textSize="12sp" />
 
     <TextView
         android:id="@+id/textCommentContent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="6dp"
+        android:textColor="@color/weibo_text"
         android:textSize="15sp" />
 
     <Button
         android:id="@+id/buttonDeleteComment"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="删除评论" />
+        android:layout_width="96dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_button_danger"
+        android:text="删除评论"
+        android:textColor="@color/weibo_danger"
+        android:textSize="13sp" />
 </LinearLayout>

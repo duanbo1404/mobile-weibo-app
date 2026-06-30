@@ -50,8 +50,10 @@ public class UserAdapter extends BaseAdapter {
 
         User user = getItem(position);
         holder.nameText.setText(user.getDisplayName() + " (" + user.getUsername() + ")");
+        String statusText = user.getStatus() == 1 ? "正常" : "已封禁";
         holder.metaText.setText(user.getRole() + " · " + LevelUtil.levelName(user.getLevel()) +
                 " · 积分 " + user.getScore() +
+                " · " + statusText +
                 " · 关注 " + user.getFollowCount() +
                 " · 粉丝 " + user.getFanCount());
         return convertView;

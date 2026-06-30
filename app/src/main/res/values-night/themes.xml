@@ -1,7 +1,35 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.MobileWeibo" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/weibo_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/weibo_soft_blue</item>
+        <item name="colorOnPrimaryContainer">@color/weibo_primary_dark</item>
+        <item name="colorSecondary">@color/weibo_primary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/weibo_soft_blue</item>
+        <item name="colorOnSecondaryContainer">@color/weibo_text</item>
+        <item name="colorTertiary">@color/weibo_warning</item>
+        <item name="colorOnTertiary">@color/white</item>
+        <item name="colorTertiaryContainer">@color/weibo_soft_blue</item>
+        <item name="colorOnTertiaryContainer">@color/weibo_text</item>
+        <item name="colorAccent">@color/weibo_primary</item>
+        <item name="android:colorAccent">@color/weibo_primary</item>
+        <item name="colorControlActivated">@color/weibo_primary</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorSurfaceContainer">@color/white</item>
+        <item name="colorOnSurface">@color/weibo_text</item>
+        <item name="colorSurfaceVariant">@color/weibo_page</item>
+        <item name="colorOnSurfaceVariant">@color/weibo_muted</item>
+        <item name="colorOutline">@color/weibo_border</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:buttonStyle">@style/Widget.MobileWeibo.Button</item>
+        <item name="buttonStyle">@style/Widget.MobileWeibo.Button</item>
+        <item name="materialButtonStyle">@style/Widget.MobileWeibo.Button</item>
+        <item name="android:colorBackground">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
     </style>
 </resources>

@@ -2,7 +2,9 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:background="@drawable/bg_page"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -10,49 +12,95 @@
         android:orientation="vertical"
         android:padding="24dp">
 
+        <Button
+            android:id="@+id/buttonRegisterBack"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_button_soft"
+            android:backgroundTint="@null"
+            android:text="返回登录页"
+            android:textAllCaps="false"
+            android:textColor="@color/weibo_primary" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="注册用户"
-            android:textSize="26sp"
+            android:text="创建账号"
+            android:textColor="@color/weibo_text"
+            android:textSize="28sp"
             android:textStyle="bold" />
 
-        <EditText
-            android:id="@+id/editRegisterUsername"
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="注册后即可发布动态、评论和关注用户"
+            android:textColor="@color/weibo_muted"
+            android:textSize="15sp" />
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:hint="用户名"
-            android:inputType="text"
-            android:minHeight="48dp" />
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <EditText
-            android:id="@+id/editRegisterPassword"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="密码"
-            android:inputType="textPassword"
-            android:minHeight="48dp" />
+            <EditText
+                android:id="@+id/editRegisterUsername"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:hint="用户名"
+                android:inputType="text"
+                android:textColor="@color/weibo_text"
+                android:textColorHint="@color/weibo_muted" />
 
-        <EditText
-            android:id="@+id/editRegisterNickname"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="昵称"
-            android:inputType="text"
-            android:minHeight="48dp" />
+            <EditText
+                android:id="@+id/editRegisterPassword"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input"
+                android:hint="密码"
+                android:inputType="textPassword"
+                android:textColor="@color/weibo_text"
+                android:textColorHint="@color/weibo_muted" />
 
-        <Button
-            android:id="@+id/buttonRegister"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="完成注册" />
+            <EditText
+                android:id="@+id/editRegisterNickname"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input"
+                android:hint="昵称"
+                android:inputType="text"
+                android:textColor="@color/weibo_text"
+                android:textColorHint="@color/weibo_muted" />
 
-        <Button
-            android:id="@+id/buttonBackLogin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="返回登录" />
+            <Button
+                android:id="@+id/buttonRegister"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_button_primary"
+                android:backgroundTint="@null"
+                android:text="完成注册"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/buttonBackLogin"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_button_soft"
+                android:backgroundTint="@null"
+                android:text="返回登录"
+                android:textAllCaps="false"
+                android:textColor="@color/weibo_primary"
+                android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

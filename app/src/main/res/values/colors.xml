@@ -2,4 +2,17 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="weibo_primary">#FF8200</color>
+    <color name="weibo_primary_dark">#E46F00</color>
+    <color name="weibo_page">#F5F5F5</color>
+    <color name="weibo_card">#FFFFFF</color>
+    <color name="weibo_text">#1D1D1F</color>
+    <color name="weibo_muted">#8A8A8A</color>
+    <color name="weibo_border">#EDEDED</color>
+    <color name="weibo_soft_blue">#FFF3E6</color>
+    <color name="weibo_danger">#E53935</color>
+    <color name="weibo_warning">#FFB000</color>
+    <color name="weibo_gold">#F6C15B</color>
+    <color name="weibo_green">#20C05C</color>
+    <color name="weibo_cyan">#3DB8FF</color>
 </resources>

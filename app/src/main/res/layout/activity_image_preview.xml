@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:background="@color/white"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp">
+
+        <Button
+            android:id="@+id/buttonImagePreviewBack"
+            android:layout_width="78dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_button_soft"
+            android:text="返回上一页"
+            android:textColor="@color/weibo_primary" />
+
+        <TextView
+            android:id="@+id/textImagePreviewTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textColor="@color/weibo_text"
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+        <Space
+            android:layout_width="78dp"
+            android:layout_height="1dp" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/imageFullPreview"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:contentDescription="图片预览"
+        android:scaleType="fitCenter" />
+</LinearLayout>

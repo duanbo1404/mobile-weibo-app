@@ -78,6 +78,20 @@ public class UserDao {
         }
     }
 
+    public User getByUsernameOrNickname(String name) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.query("users", null, "(username=? OR nickname=?) AND status=1",
+                new String[]{name, name}, null, null, null);
+        try {
+            if (cursor.moveToFirst()) {
+                return fromCursor(cursor);
+            }
+            return null;
+        } finally {
+            cursor.close();
+        }
+    }
+
     public List<User> getAllUsers() {
         List<User> users = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
@@ -92,6 +106,18 @@ public class UserDao {
         return users;
     }
 
+    public List<User> getFollowingUsers(int userId) {
+        return queryUsers("SELECT u.* FROM follows f INNER JOIN users u ON f.followed_user_id=u.id " +
+                        "WHERE f.user_id=? ORDER BY f.id DESC",
+                new String[]{String.valueOf(userId)});
+    }
+
+    public List<User> getFanUsers(int userId) {
+        return queryUsers("SELECT u.* FROM follows f INNER JOIN users u ON f.user_id=u.id " +
+                        "WHERE f.followed_user_id=? ORDER BY f.id DESC",
+                new String[]{String.valueOf(userId)});
+    }
+
     public void addScore(int userId, int delta) {
         User user = getById(userId);
         if (user == null) {
@@ -104,6 +130,55 @@ public class UserDao {
         values.put("level", level);
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         db.update("users", values, "id=?", new String[]{String.valueOf(userId)});
+    }
+
+    public boolean updateAvatarPath(int userId, String avatarPath) {
+        ContentValues values = new ContentValues();
+        values.put("avatar_path", avatarPath);
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        return db.update("users", values, "id=?", new String[]{String.valueOf(userId)}) > 0;
+    }
+
+    public boolean updateDisplayName(int userId, String nickname) {
+        ContentValues values = new ContentValues();
+        values.put("nickname", nickname);
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        return db.update("users", values, "id=?", new String[]{String.valueOf(userId)}) > 0;
+    }
+
+    public boolean updateSignature(int userId, String signature) {
+        ContentValues values = new ContentValues();
+        values.put("signature", signature);
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        return db.update("users", values, "id=?", new String[]{String.valueOf(userId)}) > 0;
+    }
+
+    public boolean updateStatus(int userId, int status) {
+        ContentValues values = new ContentValues();
+        values.put("status", status);
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        return db.update("users", values, "id=?", new String[]{String.valueOf(userId)}) > 0;
+    }
+
+    public boolean updateRole(int userId, String role) {
+        ContentValues values = new ContentValues();
+        values.put("role", role);
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        return db.update("users", values, "id=?", new String[]{String.valueOf(userId)}) > 0;
+    }
+
+    private List<User> queryUsers(String sql, String[] args) {
+        List<User> users = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.rawQuery(sql, args);
+        try {
+            while (cursor.moveToNext()) {
+                users.add(fromCursor(cursor));
+            }
+        } finally {
+            cursor.close();
+        }
+        return users;
     }
 
     private User fromCursor(Cursor cursor) {

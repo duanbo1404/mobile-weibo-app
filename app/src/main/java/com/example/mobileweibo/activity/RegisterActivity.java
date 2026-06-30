@@ -28,9 +28,11 @@ public class RegisterActivity extends AppCompatActivity {
         nicknameEdit = findViewById(R.id.editRegisterNickname);
         Button registerButton = findViewById(R.id.buttonRegister);
         Button backButton = findViewById(R.id.buttonBackLogin);
+        Button backTopButton = findViewById(R.id.buttonRegisterBack);
 
         registerButton.setOnClickListener(v -> register());
         backButton.setOnClickListener(v -> finish());
+        backTopButton.setOnClickListener(v -> finish());
     }
 
     private void register() {

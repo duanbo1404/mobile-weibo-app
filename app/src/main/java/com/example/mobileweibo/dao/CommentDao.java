@@ -47,6 +47,7 @@ public class CommentDao {
             } finally {
                 cursor.close();
             }
+            notificationDao.addMentionNotifications(content, userId, postId);
         }
         return id;
     }

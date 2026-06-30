@@ -2,36 +2,198 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/weibo_page"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/buttonProfileBack"
+                android:layout_width="78dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_button_soft"
+                android:backgroundTint="@null"
+                android:text="返回首页"
+                android:textAllCaps="false"
+                android:textColor="@color/weibo_primary" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/buttonEditProfile"
+                android:layout_width="72dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_button_soft"
+                android:backgroundTint="@null"
+                android:text="修改"
+                android:textAllCaps="false"
+                android:textColor="@color/weibo_primary" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/layoutProfileBanner"
+            android:layout_width="match_parent"
+            android:layout_height="118dp"
+            android:background="@drawable/bg_vip_banner"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground">
+
+            <ImageView
+                android:id="@+id/imageProfileBanner"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/default_banner"
+                android:contentDescription="个人背景图片"
+                android:scaleType="centerCrop" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="86dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/imageProfileAvatar"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:background="@drawable/bg_avatar"
+                    android:contentDescription="个人头像图片"
+                    android:padding="12dp"
+                    android:scaleType="centerCrop" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/textProfileInfo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="14dp"
+                android:layout_weight="1"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/weibo_text"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="68dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/textStatPosts"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="0\n微博"
+                android:textColor="@color/weibo_text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/textStatFollow"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="0\n关注"
+                android:textColor="@color/weibo_text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/textStatFans"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="0\n粉丝"
+                android:textColor="@color/weibo_text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/textStatVisitors"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="0\n获赞"
+                android:textColor="@color/weibo_text"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_margin="12dp"
+        android:background="@drawable/bg_card"
+        android:columnCount="4"
+        android:padding="5dp"
+        android:rowCount="2">
+
+        <TextView
+            android:id="@+id/buttonFavorites"
+            style="@style/ProfileGridItem"
+            android:text="收藏\n赞/收藏" />
+
+        <TextView
+            android:id="@+id/buttonHistory"
+            style="@style/ProfileGridItem"
+            android:text="记录\n浏览记录" />
+
+        <TextView
+            android:id="@+id/buttonDrafts"
+            style="@style/ProfileGridItem"
+            android:text="草稿\n草稿箱" />
+
+        <TextView
+            android:id="@+id/buttonCreator"
+            style="@style/ProfileGridItem"
+            android:text="创作\n创作中心" />
+    </GridLayout>
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="个人中心"
-        android:textSize="22sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/textProfileInfo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textSize="16sp" />
-
-    <ProgressBar
-        android:id="@+id/progressScore"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:max="50" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="我的微博"
+        android:paddingLeft="16dp"
+        android:paddingBottom="6dp"
+        android:text="我的动态"
+        android:textColor="@color/weibo_text"
         android:textSize="18sp"
         android:textStyle="bold" />
 
@@ -40,25 +202,26 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:background="@color/weibo_page"
+        android:cacheColorHint="@android:color/transparent"
+        android:divider="@android:color/transparent"
         android:dividerHeight="8dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/buttonProfileBack"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="返回首页" />
+        android:layout_height="54dp"
+        android:background="@color/white"
+        android:orientation="horizontal"
+        android:padding="6dp">
 
         <Button
             android:id="@+id/buttonProfileLogout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="退出登录" />
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_button_danger"
+            android:backgroundTint="@null"
+            android:text="退出登录"
+            android:textAllCaps="false"
+            android:textColor="@color/weibo_danger" />
     </LinearLayout>
 </LinearLayout>

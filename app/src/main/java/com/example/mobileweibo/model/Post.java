@@ -12,6 +12,7 @@ public class Post {
     private int likeCount;
     private int repostCount;
     private int sourcePostId;
+    private String visibility;
     private int status;
     private String createdAt;
     private String updatedAt;
@@ -107,6 +108,14 @@ public class Post {
 
     public void setSourcePostId(int sourcePostId) {
         this.sourcePostId = sourcePostId;
+    }
+
+    public String getVisibility() {
+        return visibility;
+    }
+
+    public void setVisibility(String visibility) {
+        this.visibility = visibility;
     }
 
     public int getStatus() {
